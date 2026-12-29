@@ -1,1 +1,24 @@
 @import "tailwindcss";
+
+@theme {
+  --color-canvas: #f6f4ef;
+  --color-surface: #ffffff;
+  --color-track: #ece9e1;
+  --color-glow: #ead8be;
+  --color-primary: #063b22;
+  --color-primary-deep: #042918;
+  --color-ink: #111613;
+  --color-ink-muted: #525b56;
+  --color-border: #dfdcd3;
+}
+
+@theme inline {
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink font-body;
+  }
+}
