@@ -1,24 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #f6f4ef;
-  --color-surface: #ffffff;
-  --color-track: #ece9e1;
-  --color-glow: #ead8be;
-  --color-primary: #063b22;
-  --color-primary-deep: #042918;
-  --color-ink: #111613;
-  --color-ink-muted: #525b56;
-  --color-border: #dfdcd3;
+  --color-ui-brand: oklch(31.26% 0.088 148.16);
+  --color-ui-brand-surface: oklch(33.78% 0.091 148.55);
+  --color-ui-accent: oklch(82.43% 0.049 82.06);
+  --color-ui-accent-subtle: oklch(94.28% 0.011 89.25);
+  --color-ui-surface: oklch(97.41% 0.003 106.45);
+  --color-ui-foreground: oklch(17.52% 0.004 155.83);
+  --color-ui-foreground-muted: oklch(54.82% 0.007 145.32);
 }
 
 @theme inline {
-  --font-heading: var(--font-heading);
-  --font-body: var(--font-body);
+  --font-ui-heading: var(--font-heading);
+  --font-ui-body: var(--font-body);
+  --font-ui-overline: var(--font-overline);
 }
 
 @layer base {
   body {
-    @apply bg-canvas text-ink font-body;
+    @apply bg-ui-surface text-ui-foreground font-ui-body text-sm font-semibold lg:font-medium tracking-tight;
   }
 }
+
+@utility focus-state {
+  @apply focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:ring-ui-brand-surface;
+}
+
+@utility bg-sand {
+  @apply relative isolate overflow-hidden bg-ui-surface bg-[radial-gradient(ellipse_38%_55%_at_0%_0%,rgba(232,199,149,0.72)_0%,rgba(241,218,179,0.34)_48%,transparent_78%),radial-gradient(ellipse_38%_55%_at_100%_0%,rgba(232,199,149,0.72)_0%,rgba(241,218,179,0.34)_48%,transparent_78%),linear-gradient(180deg,#FCFBF8_0%,#F8F5EF_55%,#FAF9F6_100%)] before:pointer-events-none before:absolute before:inset-0 before:bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22160%22%20height=%22160%22%3E%3Cfilter%20id=%22n%22%3E%3CfeTurbulence%20type=%22fractalNoise%22%20baseFrequency=%220.9%22%20numOctaves=%223%22%20stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect%20width=%22100%25%22%20height=%22100%25%22%20filter=%22url(%23n)%22/%3E%3C/svg%3E')] before:bg-repeat before:opacity-[0.5] before:mix-blend-multiply;
+}
+
+@custom-variant svg (& svg);

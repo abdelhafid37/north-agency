@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Montserrat, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -9,6 +9,11 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 const inter = Inter({
   variable: "--font-body",
+  subsets: ["latin"],
+});
+
+const montserrat = Montserrat({
+  variable: "--font-overline",
   subsets: ["latin"],
 });
 
@@ -26,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${plusJakartaSans.variable} ${inter.variable} antialiased`}
+        className={`${plusJakartaSans.variable} ${inter.variable} ${montserrat.variable} antialiased`}
       >
         {children}
       </body>
